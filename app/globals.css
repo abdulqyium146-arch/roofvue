@@ -1,0 +1,127 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-brand-bg text-brand-text1 font-body;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display font-bold text-brand-navy-dark;
+  }
+
+  ::selection {
+    @apply bg-brand-navy text-white;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-brand-amber outline-offset-2;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-brand-navy px-6 py-3.5
+           font-display font-semibold text-white text-sm
+           shadow-cta transition-all duration-200
+           hover:bg-brand-navy-dark hover:-translate-y-0.5 hover:shadow-lg
+           focus-visible:outline-brand-amber active:translate-y-0;
+  }
+
+  .btn-amber {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-brand-amber px-6 py-3.5
+           font-display font-semibold text-white text-sm
+           transition-all duration-200
+           hover:bg-brand-amber-light hover:-translate-y-0.5
+           focus-visible:outline-brand-navy active:translate-y-0;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border-2 border-brand-navy px-6 py-3.5
+           font-display font-semibold text-brand-navy text-sm
+           transition-all duration-200
+           hover:bg-brand-navy hover:text-white hover:-translate-y-0.5
+           focus-visible:outline-brand-amber active:translate-y-0;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3.5
+           font-display font-semibold text-brand-navy text-sm
+           transition-all duration-200
+           hover:bg-brand-surface2 hover:-translate-y-0.5
+           focus-visible:outline-brand-amber;
+  }
+
+  .section-pad {
+    @apply py-16 md:py-24;
+  }
+
+  .container-xl {
+    @apply mx-auto max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .card {
+    @apply rounded-2xl bg-white border border-brand-border shadow-card p-6;
+  }
+
+  .card-hover {
+    @apply card transition-all duration-200 hover:shadow-card-lg hover:-translate-y-1;
+  }
+
+  .section-label {
+    @apply inline-flex items-center gap-2 rounded-full bg-brand-navy/10 px-4 py-1.5
+           text-xs font-semibold uppercase tracking-widest text-brand-navy;
+  }
+
+  .section-label-amber {
+    @apply inline-flex items-center gap-2 rounded-full bg-brand-amber/10 px-4 py-1.5
+           text-xs font-semibold uppercase tracking-widest text-brand-amber;
+  }
+
+  .prose-roofvue {
+    @apply max-w-none text-brand-text2 leading-relaxed;
+  }
+  .prose-roofvue h2 {
+    @apply font-display font-bold text-2xl text-brand-navy-dark mt-10 mb-4;
+  }
+  .prose-roofvue h3 {
+    @apply font-display font-bold text-xl text-brand-navy-dark mt-8 mb-3;
+  }
+  .prose-roofvue p {
+    @apply text-brand-text2 leading-relaxed mb-4;
+  }
+  .prose-roofvue li {
+    @apply text-brand-text2 mb-1.5;
+  }
+  .prose-roofvue strong {
+    @apply font-semibold text-brand-text1;
+  }
+  .prose-roofvue a {
+    @apply text-brand-navy no-underline hover:text-brand-amber transition-colors;
+  }
+}
+
+@layer utilities {
+  .text-balance { text-wrap: balance; }
+  .text-pretty  { text-wrap: pretty; }
+
+  .bg-grid-light {
+    background-image: radial-gradient(circle, #DDE5EE 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+
+  .bg-hero-gradient {
+    background: linear-gradient(135deg, #F7F9FC 0%, #EEF2F7 50%, #F7F9FC 100%);
+  }
+
+  .border-dashed-brand {
+    border: 2px dashed theme('colors.brand.border2');
+  }
+}
